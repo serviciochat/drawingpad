@@ -1,108 +1,37 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jacket Room — Catálogo</title>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jacket Room | Catálogo</title>
 <style>
-:root{--ink:#22231f;--muted:#77786f;--cream:#eeeae1;--wall:#ded9ce;--gold:#b49a6a}
-*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#f8f6f1;border-bottom:1px solid #e3dfd6;position:sticky;top:0;z-index:5}
-.brand{font-family:Georgia,serif;font-size:21px;letter-spacing:.18em}.brand small{display:block;font:9px Arial;letter-spacing:.28em;color:#888;margin-top:4px}
-.actions{display:flex;align-items:center;gap:18px;font-size:13px}.cart{border:1px solid #bbb5a8;border-radius:30px;padding:9px 15px;background:transparent}
-main{max-width:1400px;margin:auto;padding:34px 4vw 70px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
-.kicker{font-size:10px;letter-spacing:.25em;color:#8b806e}.intro h1{font:clamp(30px,5vw,54px) Georgia,serif;font-weight:400;margin:10px 0 4px}.intro p{font-size:13px;color:var(--muted);margin:0}.count{font:12px Georgia;color:#777}
-.wardrobe{height:450px;position:relative;overflow:hidden;background:linear-gradient(180deg,#e6e1d6 0%,#e9e5dc 75%,#d4cec1 100%);border:1px solid #d2ccbf;box-shadow:inset 0 0 50px #c9c2b5;border-radius:3px}
-.wardrobe:before{content:"";position:absolute;inset:16px 16px 0;border:1px solid rgba(255,255,255,.48);pointer-events:none}
-.wardrobe:after{content:"";position:absolute;bottom:0;left:0;right:0;height:18px;background:linear-gradient(#c6bdad,#b9b09f);box-shadow:0 -2px 8px #b9b09f}
-.rail{position:absolute;top:82px;left:2.5%;right:2.5%;height:7px;border-radius:8px;background:linear-gradient(#f8f7f2,#8d8b83 45%,#f7f5ef 70%,#aaa69d);box-shadow:0 4px 7px #a49d91;z-index:1}
-.track{position:absolute;inset:0;display:flex;align-items:flex-start;gap:0;overflow-x:auto;overflow-y:hidden;padding:89px 22px 35px;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;cursor:grab}
-.track::-webkit-scrollbar{display:none}.track:active{cursor:grabbing}
-.garment{flex:0 0 clamp(145px,19vw,220px);height:325px;position:relative;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .25s}
-.garment:hover{transform:translateY(-5px)}
-.hook{position:relative;width:30px;height:32px;border:3px solid #77766f;border-bottom:0;border-left-color:transparent;border-radius:50% 50% 0 0;transform:translateY(-3px);z-index:2}
-.hook:after{content:"";position:absolute;right:-4px;top:13px;width:12px;height:3px;background:#77766f;transform:rotate(28deg);border-radius:4px}
-.hanger{width:130px;height:28px;position:relative;margin-top:-2px;z-index:2}
-.hanger:before{content:"";position:absolute;left:50%;top:0;width:2px;height:20px;background:#8c7454;transform:rotate(0deg)}
-.hanger:after{content:"";position:absolute;left:3px;right:3px;top:16px;height:11px;border-top:3px solid #a88c67;clip-path:polygon(0 0,50% 100%,100% 0,100% 30%,50% 100%,0 30%)}
-.photo-wrap{width:100%;height:252px;display:flex;align-items:flex-start;justify-content:center;margin-top:-1px;position:relative}
-.photo-wrap img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 7px rgba(42,38,31,.17));mix-blend-mode:multiply}
-.nameplate{position:absolute;bottom:0;text-align:center;width:100%;font-size:11px;letter-spacing:.08em;color:#514d44}
-.nameplate b{display:block;font:15px Georgia,serif;font-weight:400;margin-bottom:4px}.nameplate span{font-size:10px;color:#888}
-.hint{text-align:center;font-size:10px;letter-spacing:.19em;color:#827b6e;margin:17px 0 0}
-.below{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ddd7cc;margin-top:32px;padding-top:18px;font-size:12px;color:#777}
-.modal{display:none;position:fixed;inset:0;background:rgba(20,20,18,.72);z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}
-.panel{width:min(900px,100%);background:#f4f1eb;display:grid;grid-template-columns:1.05fr .95fr;position:relative;max-height:92vh;overflow:auto}
-.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:27px;z-index:2;cursor:pointer}
-.detail-image{background:linear-gradient(145deg,#e7e2d8,#f8f6f0);min-height:470px;display:flex;align-items:center;justify-content:center;padding:30px}
-.detail-image img{max-width:100%;height:430px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 15px 12px #9995)}
-.detail-info{padding:65px 40px 35px}.detail-info .eyebrow{font-size:10px;letter-spacing:.2em;color:#93856f}.detail-info h2{font:38px Georgia,serif;font-weight:400;margin:12px 0}.price{font:20px Georgia;margin:18px 0}.detail-info p{font-size:13px;color:#777;line-height:1.7}
-.angles{display:flex;gap:7px;margin:26px 0}.angles button{border:1px solid #c9c2b6;background:transparent;padding:9px 13px;font-size:11px;cursor:pointer}.angles button.active{background:#252620;color:white;border-color:#252620}
-.add{width:100%;padding:15px;background:#24251f;color:white;border:0;letter-spacing:.12em;cursor:pointer}
-@media(max-width:650px){header{height:60px;padding:0 18px}.brand{font-size:17px}main{padding:27px 0 50px}.intro{padding:0 18px}.intro p{max-width:230px;line-height:1.5}.count{display:none}.wardrobe{height:410px;border-left:0;border-right:0;border-radius:0}.rail{top:72px}.track{padding-top:79px;padding-left:10px}.garment{flex-basis:155px;height:300px}.photo-wrap{height:230px}.nameplate{font-size:10px}.hint{padding:0 12px;font-size:9px}.below{margin:28px 18px 0}.panel{grid-template-columns:1fr;max-height:94vh}.detail-image{min-height:310px;height:330px}.detail-image img{height:290px}.detail-info{padding:25px}.detail-info h2{font-size:30px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">ATELIER <small>THE CLOTHING ROOM</small></div>
-  <div class="actions"><span>COLLECTION 01</span><button class="cart" id="cartBtn">BAG (<span id="cartCount">0</span>)</button></div>
-</header>
-<main>
-  <section class="intro">
-    <div><div class="kicker">NEW SEASON / 2027</div><h1>The Jacket Room</h1><p>Ocho piezas. Una sola barra. Descubre la colección deslizando.</p></div>
-    <div class="count">01 — 08 / JACKETS</div>
-  </section>
-  <section class="wardrobe" aria-label="Armario horizontal de chaquetas">
-    <div class="rail"></div>
-    <div class="track" id="track">
-      <article class="garment" data-i="0"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679725/pexels-photo-7679725.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas en perchas"></div><div class="nameplate"><b>Urban Bomber</b><span>NAVY · $59</span></div></article>
-      <article class="garment" data-i="1"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/9367504/pexels-photo-9367504.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta de colección"></div><div class="nameplate"><b>Sand Classic</b><span>SAND · $65</span></div></article>
-      <article class="garment" data-i="2"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/16341730/pexels-photo-16341730.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta negra"></div><div class="nameplate"><b>Black Street</b><span>BLACK · $55</span></div></article>
-      <article class="garment" data-i="3"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679656/pexels-photo-7679656.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas en perchero"></div><div class="nameplate"><b>Green Varsity</b><span>FOREST · $72</span></div></article>
-      <article class="garment" data-i="4"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/6045049/pexels-photo-6045049.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta colgada"></div><div class="nameplate"><b>Grey Motion</b><span>GREY · $58</span></div></article>
-      <article class="garment" data-i="5"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679866/pexels-photo-7679866.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas en armario"></div><div class="nameplate"><b>Brown Heritage</b><span>COFFEE · $79</span></div></article>
-      <article class="garment" data-i="6"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/11096066/pexels-photo-11096066.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta denim"></div><div class="nameplate"><b>Cloud Winter</b><span>CREAM · $85</span></div></article>
-      <article class="garment" data-i="7"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679798/pexels-photo-7679798.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas de cuero"></div><div class="nameplate"><b>Red Racing</b><span>BURGUNDY · $75</span></div></article>
-    </div>
-  </section>
-  <div class="hint">← DESLIZA CON EL DEDO PARA RECORRER EL ARMARIO →</div>
-  <div class="below"><span>ATELIER / JACKETS</span><span>Selecciona una prenda para verla en grande ↗</span></div>
-</main>
-<div class="modal" id="modal">
-  <div class="panel">
-    <button class="close" id="close">×</button>
-    <div class="detail-image"><img id="detailImg" src="" alt="Vista de chaqueta"></div>
-    <div class="detail-info">
-      <div class="eyebrow">ATELIER / PRODUCT VIEW</div><h2 id="detailName">Urban Bomber</h2>
-      <div class="price" id="detailPrice">$59.00</div>
-      <p id="detailDesc">Chaqueta de estilo contemporáneo. Selecciona el ángulo para explorar la prenda. Las fotografías son referencias temporales para esta demostración.</p>
-      <div class="angles"><button class="active" data-angle="front">FRONTAL</button><button data-angle="back">ESPALDA</button><button data-angle="side">LATERAL</button></div>
-      <button class="add" id="addBtn">AÑADIR A LA BOLSA</button>
-    </div>
-  </div>
-</div>
+:root{--ink:#24231f;--muted:#827d73;--cream:#f4f1e9;--wood:#b9a98f;--line:#9a8a70}*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:var(--ink);font-family:Arial,sans-serif}header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#fbfaf6;border-bottom:1px solid #ded9ce}.logo{font:22px Georgia,serif;letter-spacing:.18em}.logo small{display:block;font:9px Arial;letter-spacing:.25em;color:#898276;margin-top:4px}.bag{border:1px solid #b9b2a6;background:transparent;padding:10px 16px;border-radius:30px;letter-spacing:.08em}main{max-width:1500px;margin:auto;padding:34px 4vw 60px}.eyebrow{font-size:10px;letter-spacing:.24em;color:#8a806e}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.heading h1{font:clamp(32px,5vw,56px) Georgia,serif;font-weight:400;margin:9px 0 4px}.heading p{margin:0;color:#777268;font-size:13px}.total{font:12px Georgia;color:#777}.closet{height:510px;position:relative;overflow:hidden;border:1px solid #c9c0b1;background:linear-gradient(90deg,rgba(111,86,54,.10) 0 1px,transparent 1px 100%),linear-gradient(180deg,#e8e1d4 0%,#eee9df 75%,#c9bba5 75%,#bcae97 100%);background-size:28px 100%,100% 100%;box-shadow:inset 0 0 55px rgba(87,69,45,.16)}.closet:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.48);pointer-events:none}.top-shelf{position:absolute;top:0;left:0;right:0;height:38px;background:linear-gradient(#c5b69e,#e8e0d3 55%,#a99a82);box-shadow:0 4px 9px #9e917d;z-index:2}.rail{position:absolute;top:92px;left:20px;right:20px;height:8px;border-radius:8px;background:linear-gradient(#fff,#79766e 48%,#e7e4dc 75%,#8c877d);box-shadow:0 5px 7px #8b806e;z-index:1}.scroll-hint{position:absolute;right:24px;top:52px;font-size:9px;letter-spacing:.18em;color:#7d7467;z-index:3}.rail-track{position:absolute;inset:0;display:flex;align-items:flex-start;gap:0;padding:96px 26px 28px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;cursor:grab;z-index:2}.rail-track::-webkit-scrollbar{display:none}.rail-track:active{cursor:grabbing}.item{flex:0 0 clamp(148px,17vw,205px);height:385px;display:flex;align-items:center;flex-direction:column;position:relative;scroll-snap-align:center;cursor:pointer;transition:transform .2s}.item:hover{transform:translateY(-5px)}.hanger{width:118px;height:38px;position:relative;z-index:2;flex:none}.hanger:before{content:"";position:absolute;left:58px;top:-16px;width:12px;height:23px;border:2px solid #77736b;border-bottom:0;border-radius:10px 10px 0 0;transform:rotate(5deg)}.hanger:after{content:"";position:absolute;left:5px;right:5px;top:13px;height:23px;background:#9a805b;clip-path:polygon(49% 0,52% 0,100% 80%,98% 89%,52% 27%,5% 89%,2% 80%);filter:drop-shadow(0 2px 1px #77664e)}.garment-img{height:285px;width:100%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 9px 7px rgba(45,35,22,.22));margin-top:-2px}.tag{text-align:center;margin-top:5px;line-height:1.5}.tag b{display:block;font:15px Georgia,serif;font-weight:400}.tag span{font-size:9px;letter-spacing:.13em;color:#766e62}.swipe{text-align:center;margin:17px 0 0;font-size:10px;letter-spacing:.2em;color:#81796d}.footer{display:flex;justify-content:space-between;border-top:1px solid #ded8cd;padding-top:17px;margin-top:28px;color:#817a70;font-size:11px;letter-spacing:.08em}.modal{position:fixed;inset:0;background:rgba(25,24,21,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modal.show{display:flex}.product{width:min(900px,100%);max-height:94vh;overflow:auto;background:#f5f2eb;display:grid;grid-template-columns:1.05fr .95fr;position:relative}.close{position:absolute;right:15px;top:10px;border:0;background:transparent;font-size:30px;cursor:pointer;z-index:3}.product-visual{min-height:510px;background:linear-gradient(145deg,#e8e1d4,#f8f6f0);display:flex;align-items:center;justify-content:center;padding:30px;position:relative}.product-visual:before{content:"";position:absolute;inset:18px;border:1px solid rgba(160,146,121,.24)}.product-visual img{width:100%;height:450px;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(40,32,22,.22));position:relative;z-index:1}.product-info{padding:70px 38px 34px}.product-info h2{font:38px Georgia,serif;font-weight:400;margin:12px 0}.price{font:22px Georgia;margin:16px 0}.desc{font-size:13px;line-height:1.7;color:#777268}.angles{display:flex;gap:7px;margin:25px 0 10px}.angles button{background:transparent;border:1px solid #c6bdaf;padding:10px 12px;font-size:10px;letter-spacing:.08em;cursor:pointer}.angles button.active{background:#25251f;color:white;border-color:#25251f}.angle-note{font-size:10px;color:#8a8276;min-height:26px}.add{width:100%;padding:15px;background:#25251f;color:white;border:0;letter-spacing:.14em;cursor:pointer;margin-top:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25251f;color:white;padding:12px 18px;font-size:12px;display:none;z-index:20}.toast.show{display:block}
+@media(max-width:650px){header{height:60px;padding:0 17px}.logo{font-size:18px}main{padding:26px 0 45px}.heading{padding:0 17px}.heading p{max-width:260px;line-height:1.5}.total{display:none}.closet{height:465px;border-left:0;border-right:0}.rail{top:83px}.rail-track{padding:88px 12px 20px}.item{flex-basis:158px;height:355px}.garment-img{height:258px}.swipe{font-size:9px;padding:0 10px}.footer{margin:27px 17px 0}.product{grid-template-columns:1fr;max-height:95vh}.product-visual{min-height:320px;height:330px}.product-visual img{height:285px}.product-info{padding:24px}.product-info h2{font-size:30px}}
+</style></head><body>
+<header><div class="logo">ATELIER<small>THE CLOTHING ROOM</small></div><button class="bag" id="bag">BOLSA (<span id="bagCount">0</span>)</button></header>
+<main><section class="heading"><div><div class="eyebrow">NUEVA TEMPORADA / 2027</div><h1>The Jacket Room</h1><p>Ocho chaquetas colgadas en un mismo armario. Desliza para descubrirlas.</p></div><div class="total">COLECCIÓN 01 &nbsp; / &nbsp; 08</div></section>
+<section class="closet"><div class="top-shelf"></div><div class="rail"></div><div class="scroll-hint">COLECCIÓN 01</div><div class="rail-track" id="track">
+<article class="item" data-i="0"><div class="hanger"></div><img class="garment-img" src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl9uYXZ5X3B1ZmZlcl9qYWNrZXRfYV9mcm9udF92aWV3X3Byb2R1Y3RfcGhvdG9fbV81OTUzZWUwMC0xZTlhLTQ2NGEtYjhiMy02NDRmYWM2ZTAzOTkucG5n.png" alt="Bomber azul marino"/><div class="tag"><b>Urban Bomber</b><span>AZUL MARINO · $59</span></div></article>
+<article class="item" data-i="1"><div class="hanger"></div><img class="garment-img" src="https://e7.pngegg.com/pngimages/456/714/png-clipart-leather-jacket-sleeve-beige-jacket-leather-beige.png" alt="Chaqueta beige"/><div class="tag"><b>Sand Classic</b><span>BEIGE · $65</span></div></article>
+<article class="item" data-i="2"><div class="hanger"></div><img class="garment-img" src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl9hX2xlYXRoZXJfamFja2V0X2FfZnJvbnRfdmlld19wcm9kdWN0X3Bob3RvX21vY181MTQ1Mzk3NS1kMzY4LTRmYTEtYTJlMy04ODU3MjRkMDU1ZTMucG5n.png" alt="Chaqueta negra"/><div class="tag"><b>Black Street</b><span>NEGRO · $55</span></div></article>
+<article class="item" data-i="3"><div class="hanger"></div><img class="garment-img" src="https://purepng.com/public/uploads/large/purepng.com-green-jacketclothinggreen-jacketgarmentupper-body-1421526308174e8h7r.png" alt="Chaqueta verde"/><div class="tag"><b>Green Varsity</b><span>VERDE · $72</span></div></article>
+<article class="item" data-i="4"><div class="hanger"></div><img class="garment-img" src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl9ncmF5X2ZsZWVjZV9qYWNrZXRfYV9mcm9udF92aWV3X3Byb2R1Y3RfcGhvdG9fbV9iZmE2NzZmNi02OGYzLTRhYTItYTc5MC01MjhiZTNjZTIzY2QucG5n.png" alt="Chaqueta gris"/><div class="tag"><b>Grey Motion</b><span>GRIS · $58</span></div></article>
+<article class="item" data-i="5"><div class="hanger"></div><img class="garment-img" src="https://toppng.com/uploads/preview/leather-jacket-png-high-quality-image-png-leather-jacket-11563538334q7j3xqayrp.png" alt="Chaqueta marrón"/><div class="tag"><b>Brown Heritage</b><span>MARRÓN · $79</span></div></article>
+<article class="item" data-i="6"><div class="hanger"></div><img class="garment-img" src="https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl93aGl0ZV93aW50ZXJfZG93bl9qYWNrZXRfYV9mcm9udF92aWV3X3Byb2R1Y3RfcF8zMWUyN2FmZS1hNzFlLTQ0M2UtOTZkYi0yNzBkZjY5NjE3OTcucG5n.png" alt="Chaqueta crema"/><div class="tag"><b>Cloud Winter</b><span>CREMA · $85</span></div></article>
+<article class="item" data-i="7"><div class="hanger"></div><img class="garment-img" src="https://image.similarpng.com/file/similarpng/very-thumbnail/2021/09/Elegant-jacket-isolated-on-transparent-background-PNG.png" alt="Chaqueta burdeos"/><div class="tag"><b>Red Racing</b><span>BURDEOS · $75</span></div></article>
+</div></section><div class="swipe">← DESLIZA CON EL DEDO PARA RECORRER TODA LA BARRA →</div><div class="footer"><span>ATELIER / OUTERWEAR</span><span>TOCA UNA CHAQUETA PARA AMPLIAR ↗</span></div></main>
+<div class="modal" id="modal"><section class="product"><button class="close" id="close" aria-label="Cerrar">×</button><div class="product-visual"><img id="largeImg" src="" alt="Chaqueta seleccionada"/></div><div class="product-info"><div class="eyebrow">ATELIER / VISTA DEL PRODUCTO</div><h2 id="productName"></h2><div class="price" id="productPrice"></div><p class="desc" id="productDesc">Prenda individual con fondo transparente. Fotografía de referencia para esta demostración.</p><div class="angles"><button class="active" data-angle="front">FRONTAL</button><button data-angle="back">ESPALDA</button><button data-angle="side">LATERAL</button></div><div class="angle-note" id="angleNote">Vista frontal del producto.</div><button class="add" id="add">AÑADIR A LA BOLSA</button></div></section></div><div class="toast" id="toast">Producto añadido a la bolsa</div>
 <script>
 const products=[
-{name:"Urban Bomber",price:"$59.00",color:"Azul marino",imgs:["7679725","7679725","7679725"]},
-{name:"Sand Classic",price:"$65.00",color:"Beige",imgs:["9367504","9367504","9367504"]},
-{name:"Black Street",price:"$55.00",color:"Negro",imgs:["16341730","16341730","16341730"]},
-{name:"Green Varsity",price:"$72.00",color:"Verde bosque",imgs:["7679656","7679656","7679656"]},
-{name:"Grey Motion",price:"$58.00",color:"Gris",imgs:["6045049","6045049","6045049"]},
-{name:"Brown Heritage",price:"$79.00",color:"Marrón",imgs:["7679866","7679866","7679866"]},
-{name:"Cloud Winter",price:"$85.00",color:"Crema",imgs:["11096066","11096066","11096066"]},
-{name:"Red Racing",price:"$75.00",color:"Rojo vino",imgs:["7679798","7679798","7679798"]}
-];
-let current=0,bag=0;
-const modal=document.getElementById('modal'),detailImg=document.getElementById('detailImg');
-function imageUrl(id){return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1100`}
-function openProduct(i){current=i;const p=products[i];document.getElementById('detailName').textContent=p.name;document.getElementById('detailPrice').textContent=p.price;document.getElementById('detailDesc').textContent=`${p.color} · Tallas S, M, L y XL. Fotografía de referencia temporal.`;setAngle(0);modal.classList.add('open')}
-function setAngle(n){detailImg.src=imageUrl(products[current].imgs[n]);document.querySelectorAll('.angles button').forEach((b,i)=>b.classList.toggle('active',i===n))}
-document.querySelectorAll('.garment').forEach(el=>el.addEventListener('click',()=>openProduct(+el.dataset.i)));
-document.querySelectorAll('.angles button').forEach((b,i)=>b.addEventListener('click',()=>setAngle(i)));
-document.getElementById('close').onclick=()=>modal.classList.remove('open');
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-document.getElementById('addBtn').onclick=()=>{bag++;document.getElementById('cartCount').textContent=bag;document.getElementById('addBtn').textContent='AÑADIDO ✓';setTimeout(()=>document.getElementById('addBtn').textContent='AÑADIR A LA BOLSA',1200)};
-document.getElementById('cartBtn').onclick=()=>alert(bag?`Tienes ${bag} producto(s) en la bolsa.`:'Tu bolsa está vacía.');
-</script>
-</body>
-</html>
+{name:'Urban Bomber',price:'$59.00',color:'Azul marino',img:'https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl9uYXZ5X3B1ZmZlcl9qYWNrZXRfYV9mcm9udF92aWV3X3Byb2R1Y3RfcGhvdG9fbV81OTUzZWUwMC0xZTlhLTQ2NGEtYjhiMy02NDRmYWM2ZTAzOTkucG5n.png'},
+{name:'Sand Classic',price:'$65.00',color:'Beige',img:'https://e7.pngegg.com/pngimages/456/714/png-clipart-leather-jacket-sleeve-beige-jacket-leather-beige.png'},
+{name:'Black Street',price:'$55.00',color:'Negro',img:'https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl9hX2xlYXRoZXJfamFja2V0X2FfZnJvbnRfdmlld19wcm9kdWN0X3Bob3RvX21vY181MTQ1Mzk3NS1kMzY4LTRmYTEtYTJlMy04ODU3MjRkMDU1ZTMucG5n.png'},
+{name:'Green Varsity',price:'$72.00',color:'Verde',img:'https://purepng.com/public/uploads/large/purepng.com-green-jacketclothinggreen-jacketgarmentupper-body-1421526308174e8h7r.png'},
+{name:'Grey Motion',price:'$58.00',color:'Gris',img:'https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl9ncmF5X2ZsZWVjZV9qYWNrZXRfYV9mcm9udF92aWV3X3Byb2R1Y3RfcGhvdG9fbV9iZmE2NzZmNi02OGYzLTRhYTItYTc5MC01MjhiZTNjZTIzY2QucG5n.png'},
+{name:'Brown Heritage',price:'$79.00',color:'Marrón',img:'https://toppng.com/uploads/preview/leather-jacket-png-high-quality-image-png-leather-jacket-11563538334q7j3xqayrp.png'},
+{name:'Cloud Winter',price:'$85.00',color:'Crema',img:'https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTExL3Jhd3BpeGVsb2ZmaWNlNl93aGl0ZV93aW50ZXJfZG93bl9qYWNrZXRfYV9mcm9udF92aWV3X3Byb2R1Y3RfcF8zMWUyN2FmZS1hNzFlLTQ0M2UtOTZkYi0yNzBkZjY5NjE3OTcucG5n.png'},
+{name:'Red Racing',price:'$75.00',color:'Burdeos',img:'https://image.similarpng.com/file/similarpng/very-thumbnail/2021/09/Elegant-jacket-isolated-on-transparent-background-PNG.png'}
+];let selected=0,bagCount=0,angle='front';const modal=document.getElementById('modal'),large=document.getElementById('largeImg'),note=document.getElementById('angleNote');
+function openProduct(i){selected=i;const p=products[i];document.getElementById('productName').textContent=p.name;document.getElementById('productPrice').textContent=p.price;document.getElementById('productDesc').textContent=p.color+' · Tallas de ejemplo S, M, L y XL. Imagen frontal PNG individual con transparencia.';angle='front';large.src=p.img;large.style.transform='none';document.querySelectorAll('.angles button').forEach((b,j)=>b.classList.toggle('active',j===0));note.textContent='Vista frontal del producto.';modal.classList.add('show')}
+document.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>openProduct(+el.dataset.i)));
+document.querySelectorAll('.angles button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.angles button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');angle=btn.dataset.angle;large.style.transform=angle==='side'?'perspective(900px) rotateY(24deg) scaleX(.88)':angle==='back'?'scaleX(-1)':'none';note.textContent=angle==='front'?'Vista frontal del producto.':angle==='back'?'Simulación visual de reverso: falta sustituir por la foto PNG trasera real.':'Simulación visual lateral 2D: falta sustituir por la foto PNG lateral real.'}));
+document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});document.getElementById('add').onclick=()=>{bagCount++;document.getElementById('bagCount').textContent=bagCount;const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)};document.getElementById('bag').onclick=()=>alert(bagCount?`Hay ${bagCount} producto(s) en tu bolsa.`:'Tu bolsa está vacía.');
+// Arrastre con ratón en escritorio; en móvil funciona el gesto táctil nativo.
+const track=document.getElementById('track');let down=false,startX=0,left=0;track.addEventListener('mousedown',e=>{down=true;startX=e.pageX;left=track.scrollLeft});window.addEventListener('mouseup',()=>down=false);track.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();track.scrollLeft=left-(e.pageX-startX)});
+</script></body></html>
