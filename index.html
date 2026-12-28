@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacket Room — Catálogo</title>
+<style>
+:root{--ink:#22231f;--muted:#77786f;--cream:#eeeae1;--wall:#ded9ce;--gold:#b49a6a}
+*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#f8f6f1;border-bottom:1px solid #e3dfd6;position:sticky;top:0;z-index:5}
+.brand{font-family:Georgia,serif;font-size:21px;letter-spacing:.18em}.brand small{display:block;font:9px Arial;letter-spacing:.28em;color:#888;margin-top:4px}
+.actions{display:flex;align-items:center;gap:18px;font-size:13px}.cart{border:1px solid #bbb5a8;border-radius:30px;padding:9px 15px;background:transparent}
+main{max-width:1400px;margin:auto;padding:34px 4vw 70px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+.kicker{font-size:10px;letter-spacing:.25em;color:#8b806e}.intro h1{font:clamp(30px,5vw,54px) Georgia,serif;font-weight:400;margin:10px 0 4px}.intro p{font-size:13px;color:var(--muted);margin:0}.count{font:12px Georgia;color:#777}
+.wardrobe{height:450px;position:relative;overflow:hidden;background:linear-gradient(180deg,#e6e1d6 0%,#e9e5dc 75%,#d4cec1 100%);border:1px solid #d2ccbf;box-shadow:inset 0 0 50px #c9c2b5;border-radius:3px}
+.wardrobe:before{content:"";position:absolute;inset:16px 16px 0;border:1px solid rgba(255,255,255,.48);pointer-events:none}
+.wardrobe:after{content:"";position:absolute;bottom:0;left:0;right:0;height:18px;background:linear-gradient(#c6bdad,#b9b09f);box-shadow:0 -2px 8px #b9b09f}
+.rail{position:absolute;top:82px;left:2.5%;right:2.5%;height:7px;border-radius:8px;background:linear-gradient(#f8f7f2,#8d8b83 45%,#f7f5ef 70%,#aaa69d);box-shadow:0 4px 7px #a49d91;z-index:1}
+.track{position:absolute;inset:0;display:flex;align-items:flex-start;gap:0;overflow-x:auto;overflow-y:hidden;padding:89px 22px 35px;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;cursor:grab}
+.track::-webkit-scrollbar{display:none}.track:active{cursor:grabbing}
+.garment{flex:0 0 clamp(145px,19vw,220px);height:325px;position:relative;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .25s}
+.garment:hover{transform:translateY(-5px)}
+.hook{position:relative;width:30px;height:32px;border:3px solid #77766f;border-bottom:0;border-left-color:transparent;border-radius:50% 50% 0 0;transform:translateY(-3px);z-index:2}
+.hook:after{content:"";position:absolute;right:-4px;top:13px;width:12px;height:3px;background:#77766f;transform:rotate(28deg);border-radius:4px}
+.hanger{width:130px;height:28px;position:relative;margin-top:-2px;z-index:2}
+.hanger:before{content:"";position:absolute;left:50%;top:0;width:2px;height:20px;background:#8c7454;transform:rotate(0deg)}
+.hanger:after{content:"";position:absolute;left:3px;right:3px;top:16px;height:11px;border-top:3px solid #a88c67;clip-path:polygon(0 0,50% 100%,100% 0,100% 30%,50% 100%,0 30%)}
+.photo-wrap{width:100%;height:252px;display:flex;align-items:flex-start;justify-content:center;margin-top:-1px;position:relative}
+.photo-wrap img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 7px rgba(42,38,31,.17));mix-blend-mode:multiply}
+.nameplate{position:absolute;bottom:0;text-align:center;width:100%;font-size:11px;letter-spacing:.08em;color:#514d44}
+.nameplate b{display:block;font:15px Georgia,serif;font-weight:400;margin-bottom:4px}.nameplate span{font-size:10px;color:#888}
+.hint{text-align:center;font-size:10px;letter-spacing:.19em;color:#827b6e;margin:17px 0 0}
+.below{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ddd7cc;margin-top:32px;padding-top:18px;font-size:12px;color:#777}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,20,18,.72);z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}
+.panel{width:min(900px,100%);background:#f4f1eb;display:grid;grid-template-columns:1.05fr .95fr;position:relative;max-height:92vh;overflow:auto}
+.close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:27px;z-index:2;cursor:pointer}
+.detail-image{background:linear-gradient(145deg,#e7e2d8,#f8f6f0);min-height:470px;display:flex;align-items:center;justify-content:center;padding:30px}
+.detail-image img{max-width:100%;height:430px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 15px 12px #9995)}
+.detail-info{padding:65px 40px 35px}.detail-info .eyebrow{font-size:10px;letter-spacing:.2em;color:#93856f}.detail-info h2{font:38px Georgia,serif;font-weight:400;margin:12px 0}.price{font:20px Georgia;margin:18px 0}.detail-info p{font-size:13px;color:#777;line-height:1.7}
+.angles{display:flex;gap:7px;margin:26px 0}.angles button{border:1px solid #c9c2b6;background:transparent;padding:9px 13px;font-size:11px;cursor:pointer}.angles button.active{background:#252620;color:white;border-color:#252620}
+.add{width:100%;padding:15px;background:#24251f;color:white;border:0;letter-spacing:.12em;cursor:pointer}
+@media(max-width:650px){header{height:60px;padding:0 18px}.brand{font-size:17px}main{padding:27px 0 50px}.intro{padding:0 18px}.intro p{max-width:230px;line-height:1.5}.count{display:none}.wardrobe{height:410px;border-left:0;border-right:0;border-radius:0}.rail{top:72px}.track{padding-top:79px;padding-left:10px}.garment{flex-basis:155px;height:300px}.photo-wrap{height:230px}.nameplate{font-size:10px}.hint{padding:0 12px;font-size:9px}.below{margin:28px 18px 0}.panel{grid-template-columns:1fr;max-height:94vh}.detail-image{min-height:310px;height:330px}.detail-image img{height:290px}.detail-info{padding:25px}.detail-info h2{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ATELIER <small>THE CLOTHING ROOM</small></div>
+  <div class="actions"><span>COLLECTION 01</span><button class="cart" id="cartBtn">BAG (<span id="cartCount">0</span>)</button></div>
+</header>
+<main>
+  <section class="intro">
+    <div><div class="kicker">NEW SEASON / 2027</div><h1>The Jacket Room</h1><p>Ocho piezas. Una sola barra. Descubre la colección deslizando.</p></div>
+    <div class="count">01 — 08 / JACKETS</div>
+  </section>
+  <section class="wardrobe" aria-label="Armario horizontal de chaquetas">
+    <div class="rail"></div>
+    <div class="track" id="track">
+      <article class="garment" data-i="0"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679725/pexels-photo-7679725.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas en perchas"></div><div class="nameplate"><b>Urban Bomber</b><span>NAVY · $59</span></div></article>
+      <article class="garment" data-i="1"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/9367504/pexels-photo-9367504.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta de colección"></div><div class="nameplate"><b>Sand Classic</b><span>SAND · $65</span></div></article>
+      <article class="garment" data-i="2"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/16341730/pexels-photo-16341730.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta negra"></div><div class="nameplate"><b>Black Street</b><span>BLACK · $55</span></div></article>
+      <article class="garment" data-i="3"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679656/pexels-photo-7679656.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas en perchero"></div><div class="nameplate"><b>Green Varsity</b><span>FOREST · $72</span></div></article>
+      <article class="garment" data-i="4"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/6045049/pexels-photo-6045049.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta colgada"></div><div class="nameplate"><b>Grey Motion</b><span>GREY · $58</span></div></article>
+      <article class="garment" data-i="5"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679866/pexels-photo-7679866.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas en armario"></div><div class="nameplate"><b>Brown Heritage</b><span>COFFEE · $79</span></div></article>
+      <article class="garment" data-i="6"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/11096066/pexels-photo-11096066.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaqueta denim"></div><div class="nameplate"><b>Cloud Winter</b><span>CREAM · $85</span></div></article>
+      <article class="garment" data-i="7"><div class="hook"></div><div class="hanger"></div><div class="photo-wrap"><img src="https://images.pexels.com/photos/7679798/pexels-photo-7679798.jpeg?auto=compress&cs=tinysrgb&w=650" alt="Chaquetas de cuero"></div><div class="nameplate"><b>Red Racing</b><span>BURGUNDY · $75</span></div></article>
+    </div>
+  </section>
+  <div class="hint">← DESLIZA CON EL DEDO PARA RECORRER EL ARMARIO →</div>
+  <div class="below"><span>ATELIER / JACKETS</span><span>Selecciona una prenda para verla en grande ↗</span></div>
+</main>
+<div class="modal" id="modal">
+  <div class="panel">
+    <button class="close" id="close">×</button>
+    <div class="detail-image"><img id="detailImg" src="" alt="Vista de chaqueta"></div>
+    <div class="detail-info">
+      <div class="eyebrow">ATELIER / PRODUCT VIEW</div><h2 id="detailName">Urban Bomber</h2>
+      <div class="price" id="detailPrice">$59.00</div>
+      <p id="detailDesc">Chaqueta de estilo contemporáneo. Selecciona el ángulo para explorar la prenda. Las fotografías son referencias temporales para esta demostración.</p>
+      <div class="angles"><button class="active" data-angle="front">FRONTAL</button><button data-angle="back">ESPALDA</button><button data-angle="side">LATERAL</button></div>
+      <button class="add" id="addBtn">AÑADIR A LA BOLSA</button>
+    </div>
+  </div>
+</div>
+<script>
+const products=[
+{name:"Urban Bomber",price:"$59.00",color:"Azul marino",imgs:["7679725","7679725","7679725"]},
+{name:"Sand Classic",price:"$65.00",color:"Beige",imgs:["9367504","9367504","9367504"]},
+{name:"Black Street",price:"$55.00",color:"Negro",imgs:["16341730","16341730","16341730"]},
+{name:"Green Varsity",price:"$72.00",color:"Verde bosque",imgs:["7679656","7679656","7679656"]},
+{name:"Grey Motion",price:"$58.00",color:"Gris",imgs:["6045049","6045049","6045049"]},
+{name:"Brown Heritage",price:"$79.00",color:"Marrón",imgs:["7679866","7679866","7679866"]},
+{name:"Cloud Winter",price:"$85.00",color:"Crema",imgs:["11096066","11096066","11096066"]},
+{name:"Red Racing",price:"$75.00",color:"Rojo vino",imgs:["7679798","7679798","7679798"]}
+];
+let current=0,bag=0;
+const modal=document.getElementById('modal'),detailImg=document.getElementById('detailImg');
+function imageUrl(id){return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1100`}
+function openProduct(i){current=i;const p=products[i];document.getElementById('detailName').textContent=p.name;document.getElementById('detailPrice').textContent=p.price;document.getElementById('detailDesc').textContent=`${p.color} · Tallas S, M, L y XL. Fotografía de referencia temporal.`;setAngle(0);modal.classList.add('open')}
+function setAngle(n){detailImg.src=imageUrl(products[current].imgs[n]);document.querySelectorAll('.angles button').forEach((b,i)=>b.classList.toggle('active',i===n))}
+document.querySelectorAll('.garment').forEach(el=>el.addEventListener('click',()=>openProduct(+el.dataset.i)));
+document.querySelectorAll('.angles button').forEach((b,i)=>b.addEventListener('click',()=>setAngle(i)));
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.getElementById('addBtn').onclick=()=>{bag++;document.getElementById('cartCount').textContent=bag;document.getElementById('addBtn').textContent='AÑADIDO ✓';setTimeout(()=>document.getElementById('addBtn').textContent='AÑADIR A LA BOLSA',1200)};
+document.getElementById('cartBtn').onclick=()=>alert(bag?`Tienes ${bag} producto(s) en la bolsa.`:'Tu bolsa está vacía.');
+</script>
+</body>
+</html>
